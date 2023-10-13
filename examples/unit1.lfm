@@ -1,0 +1,189 @@
+object Form1: TForm1
+  Left = 373
+  Height = 269
+  Top = 155
+  Width = 390
+  Caption = 'TImageSVGList Example'
+  ClientHeight = 269
+  ClientWidth = 390
+  DesignTimePPI = 120
+  OnCreate = FormCreate
+  LCLVersion = '2.2.6.0'
+  object ToolBar1: TToolBar
+    Left = 0
+    Height = 30
+    Top = 0
+    Width = 390
+    AutoSize = True
+    Caption = 'ToolBar1'
+    DisabledImages = imDisabled
+    Images = imActive
+    TabOrder = 0
+    object ToolButton1: TToolButton
+      Left = 1
+      Top = 2
+      Caption = 'ToolButton1'
+      ImageIndex = 2
+    end
+    object ToolButton2: TToolButton
+      Left = 30
+      Top = 2
+      Caption = 'ToolButton2'
+      ImageIndex = 1
+    end
+    object ToolButton3: TToolButton
+      Left = 59
+      Top = 2
+      Caption = 'ToolButton3'
+      ImageIndex = 0
+    end
+    object ToolButton4: TToolButton
+      Left = 88
+      Top = 2
+      Caption = 'ToolButton4'
+      ImageIndex = 3
+    end
+  end
+  object seRes: TSpinEdit
+    Left = 16
+    Height = 28
+    Top = 104
+    Width = 79
+    Increment = 4
+    MaxValue = 128
+    OnChange = seResChange
+    TabOrder = 1
+    Value = 24
+  end
+  object Label1: TLabel
+    Left = 104
+    Height = 20
+    Top = 105
+    Width = 127
+    Caption = 'Icons resolution, px'
+    ParentColor = False
+  end
+  object cbEnabled: TCheckBox
+    Left = 16
+    Height = 24
+    Top = 192
+    Width = 176
+    Caption = 'Show buttons enabled '
+    Checked = True
+    OnChange = cbEnabledChange
+    State = cbChecked
+    TabOrder = 2
+  end
+  object seDis: TSpinEdit
+    Left = 16
+    Height = 28
+    Top = 144
+    Width = 79
+    Increment = 4
+    MaxValue = 255
+    OnChange = seDisChange
+    TabOrder = 3
+    Value = 192
+  end
+  object Label2: TLabel
+    Left = 104
+    Height = 20
+    Top = 145
+    Width = 97
+    Caption = 'Disabled Level'
+    ParentColor = False
+  end
+  object cbRender: TCheckBox
+    Left = 16
+    Height = 24
+    Top = 224
+    Width = 177
+    Caption = 'Auto render if changed'
+    Checked = True
+    OnChange = cbRenderChange
+    State = cbChecked
+    TabOrder = 4
+  end
+  object imActive: TImageList
+    Left = 288
+    Top = 120
+    Bitmap = {
+      4C7A0400000010000000100000008A0300000000000078DAD5556B489361141E
+      9537A65323F386E5A6295EB621CE549873D34A47A4FE100C4AA514D324C54003
+      B1CC2DF152509916152921FD48BC64A596D784A07E440486603F427F8694A151
+      58E9DB796CD65CDFE66E58BDF0C0F9CE779EF39DF73CE76C3CDEDAD3F24AED46
+      385ADDABE829BE1A3359DC229B38FB20B1977C79043ECFC4A1F739D91AF1FC8E
+      7001134A3D587CBA3F8B4DF36781627716102660D91AC9FC9597A9D95CDC0B4F
+      F7364854DB994CEDCB4EF7248C50AE2C4218218270B0AA2B6114EFA449DEAC71
+      7CCF7983EF1E0637BD24F42BD9193A9FB0AC35EE4DD9ADD829B277EA7C1914B3
+      28557933AA2357E7E3535D0BC8BDCAD5F94F393A6FFE0E905DA9E7CF406C8E56
+      F2916C01211F77437D063545E5D64A178ED4493F912DD17F87FB81833E536FBB
+      85120FD8591CFD74226CE1F0678173E69EA2F778B36C127D265FB8615C65877C
+      18E0E0474017D2F6B5297E6679D837C0141FF5435FAEFA4DF07FD56FAC7FA6F8
+      FAFD33A69F31BEA17EC6E607E750B5F80BA0CF359C9F75E6B78450BADEFCDA63
+      7FECB1BF7A398A6A075513454DD11F8A9A6473B0E1E399792ADAE3DFF3DD1D58
+      4482178B24C086CF14A77E2CF951797BFC2CF5693A66BF2F73DBEA083D8701D8
+      F05575C9A71143B18F0DEAAD8854D0773C1C98A7AF334BC90F62179FED1B277F
+      21A100762AF9F00E31880547C77539501CB22C8AF2602537767F3ED91637DBF8
+      24B94D5D10BC0C0DD07BF5B1E0A5FAD1E4DB788798A0284F060E719D095AFF50
+      37D25CB140B657C3587233B4C22C69FA949D357D89DD69274216A169DD48D235
+      C420161CB2354D2F52877C835D99BB97139EEFE2BB88275BAC773F31F2D1BB25
+      B23B100B0EB8F4BCE9DC8072C647C407BF2D30D29DD53C4CEC32EC2FF93A75BF
+      33AD88D5F62B67C005B403AA199F2057F3F9140B0EB82BF507D954BF2DFDD342
+      0368014DCCD50F5AEBF473E19A1FCCCAA5E76BE727254FC4393F7FCEAFDCC8FC
+      FAE1378E737E8DED0F7627426EDEFE70EFAF6C0E3B6CE9FEAEFEF768FA957788
+      DBCCB3F0805B7D5F31E4471A97DE8C7D6B2DB7F072F43B7A1659C07524EEA0DF
+      2EB755AEF03FE0FEBCEF6FAEC8927ED14C4D09B63932796600A3FF3AF35111B6
+      AC1D505EB7956F8B5EF6EA81AD1AFC8339ACDE1F7BECEFEA01173990CB1A3E6A
+      C71D70176B72600ED0431B73085772901ED005FAFCC739447A3956FA811DC42E
+      5AB2BBD875EC3C76DF56FE46E9C975F78DE8FDDFE2DA637FCCD9DF1F997FE493
+    }
+  end
+  object imDisabled: TImageList
+    Left = 288
+    Top = 192
+    Bitmap = {
+      4C7A040000001000000010000000510200000000000078DAD595BB2F045114C6
+      45C42342A796D52124FE131D854782080D1D89924AB412D1D82814C4233A2CCE
+      90DD459444B20AA114F10842D663F9EE9DB3933B3B33FB983BF128BEEC9D73CF
+      EFDC3BE7316B184691A1880CAAA218F510D11A74069D40EBB0F5E2B7D2C8F0B7
+      B131EA82CF23D65F6E127B14A54E57768F2615BF1DF8B5C1560F3562DD0EDBAE
+      B23F95716E07DBDFE0DBCAF142783E871258D74A1BF6F09C94BE51EA9636BC13
+      F4C4B6562B669C4661FF908AD39865377DC4590FC85535CEEEE3E75DDB9DF6A9
+      45C4859EB16EB6EDE1FD2463E67995CF6E73E484A80C2A71D84DDF2F5917D448
+      AEF7A8C185DF1672C97523F3A739F877A11C7CB6FBBBF3EAFD3DF29795B7E7CF
+      B57E5E7C66FDBCFA87F9572195CDEC9FACFD1BA721683857FF06313F41CCAF72
+      8F41E6EEA07BB9862D1F96F376EB72F7DB1CCC0674035D5ACC31FAF758F66F3A
+      C625FB6CDAD8388D38CE8BA222311A80FAC5DAB16F32E2DC0A28C5F15F387E38
+      6D63FB2734CF7B2F6C4B41E5744013FCFC84DCD7E077DAEA25A265311F56CF10
+      CDB08FD9AF07344E8714B1CE39A2458E9BC437A349F9963471BC4FF82C59FE60
+      612B86AE980FF3392B2EF95D669F39F6B962568FD7BDBF5EFE26640DFCD7AFC2
+      B37F62F9F54F10FD1BC4FC78CCEF3DCF7041F3ABFCF72C703D8A7CB011BEF785
+      067B8D2AD415C096425B0A1BFA07ACEFF7653EE1F57F914DDCFFB301F05AF70F
+      2207BA35F883317CCF4F10F3ABC498E618653EF90B7E87889F18A20F440E3563
+      8494185BA23EFF3886231F3C83299F339CD0E57FAA9E9AACEFDCFF161BC8FCE4
+      31BFDF545F8281
+    }
+  end
+  object ImageSVGList1: TImageSVGList
+    Rendering = True
+    RenderSize = 16
+    DisabledLevel = 192
+    ImagesActive = imActive
+    ImagesDisabled = imDisabled
+    List.Strings = (
+      '<?xml version="1.0" encoding="UTF-8"?><svg width="14mm" height="14mm" version="1.1" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-1 -1)" stroke="#49d095" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><circle cx="8" cy="8" r="6" fill="none"/><path d="m8 12v-4" fill="none"/><circle cx="8" cy="5" r=".5"/></g><g transform="translate(-1 -1)" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".75"><circle cx="8" cy="8" r="6" fill="none"/><path d="m8 12v-4" fill="none"/><circle cx="8" cy="5" r=".5"/></g></svg>'
+      '<?xml version="1.0" encoding="UTF-8"?><svg width="14mm" height="14mm" version="1.1" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-1 -1)" fill="none" stroke="#49d095" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="m13.197 5.0019a6 6 0 0 1 0.59763 1.4427"/><path d="m12.245 3.7594a6 6 0 0 1 0.95013 1.2383"/><path d="m8.0026 2a6 6 0 0 1 1.5477 0.20374"/><path d="m6.4498 2.2037a6 6 0 0 1 1.5476-0.20371"/><path d="m2.8052 4.9976a6 6 0 0 1 0.95031-1.2384"/><path d="m2.2051 6.4447a6 6 0 0 1 0.5975-1.4425"/><path d="m2.8023 10.997a6 6 0 0 1-0.59725-1.4421"/><path d="m3.7557 12.241a6 6 0 0 1-0.95067-1.2389"/><path d="m7.9974 14a6 6 0 0 1-1.5476-0.20371"/><path d="m9.5502 13.796a6 6 0 0 1-1.5477 0.20373"/><path d="m13.195 11.002a6 6 0 0 1-0.9504 1.2388"/><path d="m13.795 9.5553a6 6 0 0 1-0.59713 1.4418"/><path d="m12.831 6.7099a5 5 0 0 1 0.16931 1.286"/><path d="m10.503 3.6719a5 5 0 0 1 1.0292 0.78973"/><path d="m9.2978 3.1714a5 5 0 0 1 1.1984 0.49634"/><path d="m5.5037 3.6678a5 5 0 0 1 1.1987-0.49644"/><path d="m4.4676 4.4614a5 5 0 0 1 1.0291-0.78956"/><path d="m3 7.9958a5 5 0 0 1 0.16924-1.2857"/><path d="m3.1692 9.2899a5 5 0 0 1-0.16924-1.2857"/><path d="m5.4966 12.328a5 5 0 0 1-1.029-0.78952"/><path d="m6.7024 12.829a5 5 0 0 1-1.1985-0.49635"/><path d="m10.496 12.332a5 5 0 0 1-1.1987 0.49643"/><path d="m11.532 11.539a5 5 0 0 1-1.0293 0.78967"/><path d="m13 8.0042a5 5 0 0 1-0.16925 1.2857"/><path d="m9.5503 2.2037-0.25244 0.96764"/><path d="m6.4498 2.2037 0.25254 0.96761"/><path d="m12.245 3.7594-0.71202 0.70219"/><path d="m13.795 6.4447-0.96422 0.26519"/><path d="m12.831 9.2899 0.96415 0.26545"/><path d="m12.245 12.241-0.71228-0.70194"/><path d="m9.2976 12.829 0.25261 0.96759"/><path d="m6.4498 13.796 0.25252-0.96761"/><path d="m3.7557 12.241 0.71189-0.70232"/><path d="m2.2051 9.5553 0.96415-0.26547"/><path d="m2.2051 6.4447 0.96417 0.26539"/><path d="m3.7555 3.7592 0.71202 0.70219"/><circle cx="8" cy="8" r="3"/></g><g transform="translate(-1 -1)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".75"><path d="m13.197 5.0019a6 6 0 0 1 0.59763 1.4427"/><path d="m12.245 3.7594a6 6 0 0 1 0.95013 1.2383"/><path d="m8.0026 2a6 6 0 0 1 1.5477 0.20374"/><path d="m6.4498 2.2037a6 6 0 0 1 1.5476-0.20371"/><path d="m2.8052 4.9976a6 6 0 0 1 0.95031-1.2384"/><path d="m2.2051 6.4447a6 6 0 0 1 0.5975-1.4425"/><path d="m2.8023 10.997a6 6 0 0 1-0.59725-1.4421"/><path d="m3.7557 12.241a6 6 0 0 1-0.95067-1.2389"/><path d="m7.9974 14a6 6 0 0 1-1.5476-0.20371"/><path d="m9.5502 13.796a6 6 0 0 1-1.5477 0.20373"/><path d="m13.195 11.002a6 6 0 0 1-0.9504 1.2388"/><path d="m13.795 9.5553a6 6 0 0 1-0.59713 1.4418"/><path d="m12.831 6.7099a5 5 0 0 1 0.16931 1.286"/><path d="m10.503 3.6719a5 5 0 0 1 1.0292 0.78973"/><path d="m9.2978 3.1714a5 5 0 0 1 1.1984 0.49634"/><path d="m5.5037 3.6678a5 5 0 0 1 1.1987-0.49644"/><path d="m4.4676 4.4614a5 5 0 0 1 1.0291-0.78956"/><path d="m3 7.9958a5 5 0 0 1 0.16924-1.2857"/><path d="m3.1692 9.2899a5 5 0 0 1-0.16924-1.2857"/><path d="m5.4966 12.328a5 5 0 0 1-1.029-0.78952"/><path d="m6.7024 12.829a5 5 0 0 1-1.1985-0.49635"/><path d="m10.496 12.332a5 5 0 0 1-1.1987 0.49643"/><path d="m11.532 11.539a5 5 0 0 1-1.0293 0.78967"/><path d="m13 8.0042a5 5 0 0 1-0.16925 1.2857"/><path d="m9.5503 2.2037-0.25244 0.96764"/><path d="m6.4498 2.2037 0.25254 0.96761"/><path d="m12.245 3.7594-0.71202 0.70219"/><path d="m13.795 6.4447-0.96422 0.26519"/><path d="m12.831 9.2899 0.96415 0.26545"/><path d="m12.245 12.241-0.71228-0.70194"/><path d="m9.2976 12.829 0.25261 0.96759"/><path d="m6.4498 13.796 0.25252-0.96761"/><path d="m3.7557 12.241 0.71189-0.70232"/><path d="m2.2051 9.5553 0.96415-0.26547"/><path d="m2.2051 6.4447 0.96417 0.26539"/><path d="m3.7555 3.7592 0.71202 0.70219"/><circle cx="8" cy="8" r="3"/></g></svg>'
+      '<?xml version="1.0" encoding="UTF-8"?><svg width="14mm" height="14mm" version="1.1" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-1 -1)" fill="none" stroke="#49d095" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="m8 2-6 6 6 6"/><path d="m14 8h-12"/></g><g transform="translate(-1 -1)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".75"><path d="m8 2-6 6 6 6"/><path d="m14 8h-12"/></g></svg>'
+      '<?xml version="1.0" encoding="UTF-8"?><svg width="14mm" height="14mm" version="1.1" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-1 -1)" fill="none" stroke="#49d095" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="m8 2 6 6-6 6"/><path d="m2 8h12"/></g><g transform="translate(-1 -1)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".75"><path d="m8 2 6 6-6 6"/><path d="m2 8h12"/></g></svg>'
+    )
+    List.SVGNames = (
+      'info'
+      'gear'
+      'arrow-left'
+      'arrow-right'
+    )
+    Left = 288
+    Top = 48
+  end
+end

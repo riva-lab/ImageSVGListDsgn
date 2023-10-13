@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fpdoc-descriptions><package name="mypkg"><module name="ImageSVGList"><element name="TImageSVGList.Rendering"><short>Control rendering of icons.</short><descr>If checked then icons will be automatically rendered if any component property has been changed.
+</descr>
+      <seealso><link id="TImageSVGList.RenderSize"/><link id="TImageSVGList.OnRenderDone"/><link id="TImageSVGList.ImagesActive"/><link id="TImageSVGList.ImagesDisabled"/>
+        </seealso>
+      </element><element name="TImageSVGList.RenderSize"><short>Resolution of icons in pixels.</short><descr>Note that width and height are equal.
+</descr>
+      <seealso><link id="TImageSVGList.Rendering"/><link id="TImageSVGList.OnRenderDone"/>
+        </seealso>
+      </element><element name="TImageSVGList.DisabledLevel"><short>Luminosity level for disabled icons.</short><descr>Higher value = lighter image.
+</descr>
+      <seealso><link id="TImageSVGList.ImagesDisabled"/>
+        </seealso>
+      </element><element name="TImageSVGList.ImagesDisabled"><short>Container for disabled icons.</short><descr><var>TImageList</var> container (<b>Common Controls</b> tab).
+</descr>
+      <seealso><link id="TImageSVGList.DisabledLevel"/>
+        </seealso>
+      </element><element name="TImageSVGList.ImagesActive"><short>Container for active icons.</short><descr><var>TImageList</var> container (<b>Common Controls</b> tab).
+</descr>
+      </element><element name="TImageSVGList.LoadRes"><short>Name of app resource that contains <var>.svglist</var> file.</short><descr>Resource must be RCDATA type. Loading from resource has higher priority then from <var>Lines</var> in design-time.
+</descr>
+      <seealso><link id="TImageSVGList.LoadFile"/>
+        </seealso>
+      </element><element name="TImageSVGList.LoadFile"><short>Name of file <var>.svglist</var>.</short><descr>If extension isn't <var>.svglist</var> then it will be added automatically. Loading from file has higher priority then from resource in design-time. File <var>.svglist</var> is a list of several SVG images that contains both name and data of each included SVG file.
+</descr>
+      <seealso><link id="TImageSVGList.LoadRes"/>
+        </seealso>
+      </element><element name="TImageSVGList.List"><short>List of SVG files.</short>
+      <descr>Internal core that contains SVG images.
+Getting return pointer to <var>List</var> field.
+Setting will assign all Source fields and data to <var>List</var> fields and data, except ImageActive, ImageDisabled and events. Note that images will not render automatically after assigning. If you want to show new images you must call <var>List.ForceRendering</var> after assigning.
+</descr>
+      <seealso><link id="TImageSVGList.LoadRes"/><link id="TImageSVGList.LoadFile"/>
+        </seealso>
+      </element>
+    <element name="TImageSVGList.OnChange"><short>Event on change any field</short>
+      </element><element name="TImageSVGList.OnRenderDone"><short>Event on the end of rendering process</short><descr>Called when rendering process is successfully finished.
+</descr><seealso><link id="TImageSVGList.Rendering"/><link id="TImageSVGList.RenderSize"/>
+        </seealso>
+      </element>
+    </module>
+  </package>
+</fpdoc-descriptions>

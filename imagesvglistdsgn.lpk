@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <PathDelim Value="\"/>
+    <Name Value="ImageSVGListDsgn"/>
+    <Type Value="RunAndDesignTime"/>
+    <Author Value="(с) Riva, https://riva-lab.gitlab.io, https://gitlab.com/riva-lab/ImageSVGListDsgn"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <PathDelim Value="\"/>
+      <SearchPaths>
+        <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>
+      </SearchPaths>
+      <CodeGeneration>
+        <SmartLinkUnit Value="True"/>
+        <Optimizations>
+          <OptimizationLevel Value="3"/>
+        </Optimizations>
+      </CodeGeneration>
+      <Linking>
+        <Debugging>
+          <GenerateDebugInfo Value="False"/>
+          <DebugInfoType Value="dsDwarf2"/>
+        </Debugging>
+      </Linking>
+    </CompilerOptions>
+    <Description Value="A FreePascal package that implements TImageSVGList component - a list of SVG images instead of regular bitmaps like TImageList"/>
+    <License Value="MIT License"/>
+    <Version Major="1"/>
+    <Files>
+      <Item>
+        <Filename Value="svglist.pas"/>
+        <UnitName Value="SVGList"/>
+      </Item>
+      <Item>
+        <Filename Value="imagesvglist.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="ImageSVGList"/>
+      </Item>
+      <Item>
+        <Filename Value="imagesvglisteditor.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="ImageSVGListEditor"/>
+      </Item>
+      <Item>
+        <Filename Value="imagesvglisteditorform.pas"/>
+        <UnitName Value="ImageSVGListEditorForm"/>
+      </Item>
+      <Item>
+        <Filename Value="imagesvglisteditorform.lfm"/>
+        <Type Value="LFM"/>
+      </Item>
+      <Item>
+        <Filename Value="imagesvglistpropeditors.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="ImageSVGListPropEditors"/>
+      </Item>
+      <Item>
+        <Filename Value="imagesvgliststrconsts.pas"/>
+        <UnitName Value="ImageSVGListStrConsts"/>
+      </Item>
+    </Files>
+    <LazDoc Paths="docs"/>
+    <i18n>
+      <EnableI18N Value="True"/>
+      <OutDir Value="languages"/>
+    </i18n>
+    <RequiredPkgs>
+      <Item>
+        <PackageName Value="bgracontrols"/>
+      </Item>
+    </RequiredPkgs>
+    <UsageOptions>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <PublishOptions>
+      <Version Value="2"/>
+      <OpenInFileMan Value="True"/>
+      <UseFileFilters Value="True"/>
+    </PublishOptions>
+  </Package>
+</CONFIG>

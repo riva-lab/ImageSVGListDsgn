@@ -1,0 +1,147 @@
+﻿msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+#: imagesvgliststrconsts.rsedactive
+msgid "Active"
+msgstr ""
+
+#: imagesvgliststrconsts.rsedaddlist
+msgid "Add from list ..."
+msgstr "Добавить из пакета ..."
+
+#: imagesvgliststrconsts.rsedaddlisthint
+#, object-pascal-format
+msgid "Add images from %s file"
+msgstr "Добавить изображения из %s файла"
+
+#: imagesvgliststrconsts.rsedaddsvg
+msgid "Add SVG image ..."
+msgstr "Добавить SVG ..."
+
+#: imagesvgliststrconsts.rsedcaption
+#, object-pascal-format
+msgctxt "imagesvgliststrconsts.rsedcaption"
+msgid "ImageSVGList Editor - %s"
+msgstr "Редактор ImageSVGList - %s"
+
+#: imagesvgliststrconsts.rsedclear
+msgid "Clear"
+msgstr "Очистить"
+
+#: imagesvgliststrconsts.rseddelete
+msgid "Delete"
+msgstr "Удалить"
+
+#: imagesvgliststrconsts.rseddisabled
+msgid "Disabled"
+msgstr ""
+
+#: imagesvgliststrconsts.rseddlgopenlist
+msgid "Open SVG list"
+msgstr "Открыть SVG пакет"
+
+#: imagesvgliststrconsts.rseddlgopensvg
+msgid "Open SVG file"
+msgstr "Открыть SVG файл"
+
+#: imagesvgliststrconsts.rseddlgsavelist
+msgid "Save SVG List"
+msgstr "Сохранить SVG пакет"
+
+#: imagesvgliststrconsts.rseddlgsavesvg
+msgid "Save SVG file"
+msgstr "Сохранить SVG файл"
+
+#: imagesvgliststrconsts.rseddragndrop
+#, object-pascal-format
+msgid "or just drag-n-drop your SVG files or %s file"
+msgstr "или перетащите и бросьте SVG файл или пакет %s"
+
+#: imagesvgliststrconsts.rsedextsvg
+msgctxt "imagesvgliststrconsts.rsedextsvg"
+msgid "SVG image"
+msgstr "Изображение SVG"
+
+#: imagesvgliststrconsts.rsedextsvglist
+msgctxt "imagesvgliststrconsts.rsedextsvglist"
+msgid "SVGList file - list of SVG images"
+msgstr "Файл SVGList - пакет изображений SVG"
+
+#: imagesvgliststrconsts.rsedfilename
+msgid "Filename"
+msgstr "Имя файла"
+
+#: imagesvgliststrconsts.rsedload
+msgid "Load list ..."
+msgstr "Загрузить пакет ..."
+
+#: imagesvgliststrconsts.rsedloadhint
+#, object-pascal-format
+msgid "Load from %s file"
+msgstr "Загрузить из файла %s"
+
+#: imagesvgliststrconsts.rsedmovedown
+msgid "Move down"
+msgstr "Переместить вниз"
+
+#: imagesvgliststrconsts.rsedmoveup
+msgid "Move up"
+msgstr "Переместить вверх"
+
+#: imagesvgliststrconsts.rsedsave
+msgid "Save list ..."
+msgstr "Сохранить пакет ..."
+
+#: imagesvgliststrconsts.rsedsavehint
+#, object-pascal-format
+msgid "Save as %s file"
+msgstr "Сохранить как файл %s"
+
+#: imagesvgliststrconsts.rsedsavesvg
+msgid "Save SVG ..."
+msgstr "Сохранить SVG ..."
+
+#: imagesvgliststrconsts.rsedsavesvghint
+msgid "Save selected item as SVG image"
+msgstr "Сохранить выбранный элемент как изображение SVG"
+
+#: imagesvgliststrconsts.rsedselected
+msgid "Selected image"
+msgstr "Изображение"
+
+#: imagesvgliststrconsts.rsedselindex
+#, object-pascal-format
+msgid "Index: %d"
+msgstr "Индекс: %d"
+
+#: imagesvgliststrconsts.rsedslider
+msgid "move slider to change background (only for preview)"
+msgstr "измените фон ползунком (только для просмотра)"
+
+#: imagesvgliststrconsts.rsedsvg
+#, object-pascal-format
+msgid "List of SVG images: %d"
+msgstr "Список изображений SVG: %d"
+
+#: imagesvgliststrconsts.rsedtrygethelp
+#, object-pascal-format
+msgctxt "imagesvgliststrconsts.rsedtrygethelp"
+msgid "Try to get help on %s"
+msgstr "Попробуйте найти справку на %s"
+
+#: imagesvgliststrconsts.rsmenuclear
+msgid "&Clear ImageSVGList"
+msgstr "&Очистить ImageSVGList"
+
+#: imagesvgliststrconsts.rsmenuedit
+msgid "I&mageSVGList Editor ..."
+msgstr "Редактор I&mageSVGList ..."
+
+#: imagesvgliststrconsts.rspropeddialog
+msgid "Select SVGList file"
+msgstr "Выбрать файл SVGList"
+
+#: imagesvgliststrconsts.rspropedextall
+msgid "All files"
+msgstr "Все файлы"
+
