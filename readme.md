@@ -4,6 +4,8 @@
 
 **ImageSVGListDsgn** is a package for the **[Lazarus Free Pascal RAD IDE](https://www.lazarus-ide.org/)** that implements the design-time component `TImageSVGList` — a list of SVG images instead of regular bitmaps such as `TImageList`. It can generate raster images to target standard `TImageList`. In common cases `TImageSVGList` used to create multi-PPI GUI.
 
+![diagram](docs/diagram.png)
+
 
 
 ## Dependencies
