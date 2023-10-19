@@ -14,7 +14,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Dialogs, ComCtrls, Spin,
-  StdCtrls, ImageSVGList;
+  StdCtrls, ImageSVGList, SVGList, TypInfo;
 
 type
 
@@ -23,11 +23,13 @@ type
   TForm1 = class(TForm)
     cbEnabled:     TCheckBox;
     cbRender:      TCheckBox;
+    cbBlend:       TComboBox;
     imActive:      TImageList;
     ImageSVGList1: TImageSVGList;
     imDisabled:    TImageList;
     Label1:        TLabel;
     Label2:        TLabel;
+    Label3:        TLabel;
     seDis:         TSpinEdit;
     seRes:         TSpinEdit;
     ToolBar1:      TToolBar;
@@ -53,7 +55,16 @@ implementation
 { TForm1 }
 
 procedure TForm1.FormCreate(Sender: TObject);
+  var
+    item: TDisabledBlend;
   begin
+    cbBlend.Clear;
+    for item in TDisabledBlend do
+      cbBlend.Items.Add(GetEnumName(TypeInfo(TDisabledBlend), Ord(item)));
+
+    cbBlend.ItemIndex := Ord(ImageSVGList1.DisabledBlend);
+    cbBlend.OnChange  := @seDisChange;
+
     seResChange(Sender);
     seDisChange(Sender);
     cbEnabledChange(Sender);
@@ -69,6 +80,7 @@ procedure TForm1.seResChange(Sender: TObject);
 
 procedure TForm1.seDisChange(Sender: TObject);
   begin
+    ImageSVGList1.DisabledBlend := TDisabledBlend(cbBlend.ItemIndex);
     ImageSVGList1.DisabledLevel := seDis.Value;
   end;
 
@@ -76,7 +88,8 @@ procedure TForm1.cbEnabledChange(Sender: TObject);
   var
     i: Integer;
   begin
-    seDis.Enabled := not cbEnabled.Checked;
+    cbBlend.Enabled := not cbEnabled.Checked;
+    seDis.Enabled   := not cbEnabled.Checked;
 
     for i := 0 to ToolBar1.ButtonCount - 1 do
       ToolBar1.Buttons[i].Enabled := cbEnabled.Checked;
