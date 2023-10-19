@@ -1,4 +1,4 @@
-﻿{ SVGList.pas                                      |  (c) 2023 Riva   |  v1.4  |
+﻿{ SVGList.pas                                      |  (c) 2023 Riva   |  v1.5  |
   ------------------------------------------------------------------------------
   A FreePascal module that implements a list of SVG vector images
   instead of a regular bitmaps. It can generate raster images to target
@@ -40,6 +40,14 @@ uses
 
 
 type
+
+  { TDisabledBlend
+    --------------
+    Blending mode used to create disabled images }
+
+  TDisabledBlend = (dbLighten, dbDarken, dbLinearBlend, dbLinearLightness,
+    dbCorrectedLightness, dbHardLight, dbGlow);
+
 
   { TSVGList
     --------
@@ -86,11 +94,12 @@ type
                                add proc ReadSVGNames()
                                add proc WriteSVGNames()
                                correct func Add(name,svg)
+    2023.10.19   riva     v1.5 add DisableBlend property
   }
 
   TSVGList = class(TStringList)
   const
-    Version          = '1.4';      // must be equal to this file version
+    Version          = '1.5';      // must be equal to this file version
     ExtensionSVG     = '.svg';     // must be lowercase
     ExtensionSVGList = '.svglist'; // must be lowercase
     RenderSizeMax    = 1024;       // max height and width of rendered images
@@ -106,12 +115,14 @@ type
     FPath:          String;
     FRenderSize:    Integer;
     FRendering:     Boolean;
+    FDisabledBlend: TDisabledBlend;
     FDisabledLevel: Byte;
 
     function GetSVGName(Index: Integer): String;
     procedure SetSVGName(Index: Integer; AValue: String);
     procedure SetImagesActive(AValue: TImageList);
     procedure SetImagesDisabled(AValue: TImageList);
+    procedure SetDisabledBlend(AValue: TDisabledBlend);
     procedure SetDisabledLevel(AValue: Byte);
     procedure SetRenderSize(AValue: Integer);
     procedure SetRendering(AValue: Boolean);
@@ -170,6 +181,9 @@ type
     // list of disabled images (usually light and grayed)
     property ImagesDisabled: TImageList read FImagesDisabled write SetImagesDisabled;
 
+    // blending mode used to create disabled images
+    property DisabledBlend: TDisabledBlend read FDisabledBlend write SetDisabledBlend;
+
     // luminosity level for disabled icons: 0..255 = darker..lighter
     property DisabledLevel: Byte read FDisabledLevel write SetDisabledLevel;
 
@@ -187,7 +201,24 @@ type
   end;
 
 
+function db2bo(ADB: TDisabledBlend): TBlendOperation;
+
+
 implementation
+
+
+function db2bo(ADB: TDisabledBlend): TBlendOperation;
+  begin
+    case ADB of
+      dbLighten: Result            := boLighten;
+      dbDarken: Result             := boDarken;
+      dbLinearBlend: Result        := boLinearBlend;
+      dbLinearLightness: Result    := boLinearLightness;
+      dbCorrectedLightness: Result := boCorrectedLightness;
+      dbHardLight: Result          := boHardLight;
+      dbGlow: Result               := boGlow;
+      end;
+  end;
 
 
 { TSVGList }
@@ -223,6 +254,15 @@ procedure TSVGList.SetImagesDisabled(AValue: TImageList);
   begin
     if FImagesDisabled = AValue then Exit;
     FImagesDisabled := AValue;
+    TryRenderSVGToLists;
+  end;
+
+procedure TSVGList.SetDisabledBlend(AValue: TDisabledBlend);
+  begin
+    if FDisabledBlend = AValue then Exit;
+    FDisabledBlend := AValue;
+
+    if Assigned(FOnChange) then FOnChange(Self);
     TryRenderSVGToLists;
   end;
 
@@ -308,7 +348,7 @@ procedure TSVGList.RenderSVGToLists;
             // add light disabled icons
             if FImagesDisabled <> nil then
               begin
-              Blend(c, boLighten, True);
+              Blend(c, db2bo(FDisabledBlend), True);
               FImagesDisabled.Add(Bitmap, nil);
               end;
             finally
@@ -347,7 +387,8 @@ constructor TSVGList.Create(AImageListActive: TImageList;
 
     FImagesActive   := AImageListActive;
     FImagesDisabled := AImageListDisabled;
-    FDisabledLevel  := 128;
+    FDisabledBlend  := dbCorrectedLightness;
+    FDisabledLevel  := 192;
     FRenderSize     := 16;
     FRendering      := False;
     FPath           := '';
@@ -379,6 +420,7 @@ procedure TSVGList.Assign(Source: TPersistent);
     FPath          := TSVGList(Source).FPath;
     FRenderSize    := TSVGList(Source).FRenderSize;
     FRendering     := TSVGList(Source).FRendering;
+    FDisabledBlend := TSVGList(Source).FDisabledBlend;
     FDisabledLevel := TSVGList(Source).FDisabledLevel;
 
     // restore OnChange event
@@ -572,7 +614,7 @@ function TSVGList.GetBGRABitmapDisabled(Index: Integer; ARenderSize: Integer): T
   begin
     Result := GetBGRABitmap(Index, ARenderSize);
     if Result <> nil then
-      Result.Blend(ColorToBGRA(FDisabledLevel * $10101), boLighten, True);
+      Result.Blend(ColorToBGRA(FDisabledLevel * $10101), db2bo(FDisabledBlend), True);
   end;
 
 procedure TSVGList.DefineProperties(Filer: TFiler);
