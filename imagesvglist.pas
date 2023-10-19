@@ -62,6 +62,7 @@ type
 
     function GetImagesActive: TImageList;
     function GetImagesDisabled: TImageList;
+    function GetDisabledBlend: TDisabledBlend;
     function GetDisabledLevel: Byte;
     function GetRenderSize: Integer;
     function GetRendering: Boolean;
@@ -71,6 +72,7 @@ type
     procedure SetResourceName(AValue: String);
     procedure SetImagesActive(AValue: TImageList);
     procedure SetImagesDisabled(AValue: TImageList);
+    procedure SetDisabledBlend(AValue: TDisabledBlend);
     procedure SetDisabledLevel(AValue: Byte);
     procedure SetRenderSize(AValue: Integer);
     procedure SetRendering(AValue: Boolean);
@@ -86,9 +88,10 @@ type
     destructor Destroy; override;
 
   published
-    property Rendering: Boolean read GetRendering write SetRendering;
-    property RenderSize: Integer read GetRenderSize write SetRenderSize;
-    property DisabledLevel: Byte read GetDisabledLevel write SetDisabledLevel;
+    property Rendering: Boolean read GetRendering write SetRendering default False;
+    property RenderSize: Integer read GetRenderSize write SetRenderSize default 16;
+    property DisabledBlend: TDisabledBlend read GetDisabledBlend write SetDisabledBlend default dbCorrectedLightness;
+    property DisabledLevel: Byte read GetDisabledLevel write SetDisabledLevel default 192;
     property ImagesActive: TImageList read GetImagesActive write SetImagesActive;
     property ImagesDisabled: TImageList read GetImagesDisabled write SetImagesDisabled;
 
@@ -122,6 +125,11 @@ function TImageSVGList.GetImagesActive: TImageList;
 function TImageSVGList.GetImagesDisabled: TImageList;
   begin
     Result := FSVGList.ImagesDisabled;
+  end;
+
+function TImageSVGList.GetDisabledBlend: TDisabledBlend;
+  begin
+    Result := FSVGList.DisabledBlend;
   end;
 
 function TImageSVGList.GetDisabledLevel: Byte;
@@ -178,6 +186,11 @@ procedure TImageSVGList.SetImagesActive(AValue: TImageList);
 procedure TImageSVGList.SetImagesDisabled(AValue: TImageList);
   begin
     FSVGList.ImagesDisabled := AValue;
+  end;
+
+procedure TImageSVGList.SetDisabledBlend(AValue: TDisabledBlend);
+  begin
+    FSVGList.DisabledBlend := AValue;
   end;
 
 procedure TImageSVGList.SetDisabledLevel(AValue: Byte);

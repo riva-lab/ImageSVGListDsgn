@@ -26,7 +26,7 @@
     </CompilerOptions>
     <Description Value="A FreePascal package that implements TImageSVGList component - a list of SVG images instead of regular bitmaps like TImageList"/>
     <License Value="MIT License"/>
-    <Version Major="1"/>
+    <Version Major="1" Minor="1"/>
     <Files>
       <Item>
         <Filename Value="svglist.pas"/>

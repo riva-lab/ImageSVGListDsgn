@@ -7,9 +7,9 @@
 </descr>
       <seealso><link id="TImageSVGList.Rendering"/><link id="TImageSVGList.OnRenderDone"/>
         </seealso>
-      </element><element name="TImageSVGList.DisabledLevel"><short>Luminosity level for disabled icons.</short><descr>Higher value = lighter image.
+      </element><element name="TImageSVGList.DisabledLevel"><short>Luminosity level for disabled icons.</short><descr>Usually higher value = lighter image.
 </descr>
-      <seealso><link id="TImageSVGList.ImagesDisabled"/>
+      <seealso><link id="TImageSVGList.ImagesDisabled"/><link id="TImageSVGList.DisabledBlend"/>
         </seealso>
       </element><element name="TImageSVGList.ImagesDisabled"><short>Container for disabled icons.</short><descr><var>TImageList</var> container (<b>Common Controls</b> tab).
 </descr>
@@ -37,6 +37,9 @@ Setting will assign all Source fields and data to <var>List</var> fields and dat
       </element><element name="TImageSVGList.OnRenderDone"><short>Event on the end of rendering process</short><descr>Called when rendering process is successfully finished.
 </descr><seealso><link id="TImageSVGList.Rendering"/><link id="TImageSVGList.RenderSize"/>
         </seealso>
+      </element>
+    <element name="TImageSVGList.DisabledBlend"><seealso><link id="TImageSVGList.ImagesDisabled"/><link id="TImageSVGList.DisabledLevel"/>
+        </seealso><short>Blending mode used to create disabled images</short>
       </element>
     </module>
   </package>

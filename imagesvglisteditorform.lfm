@@ -224,10 +224,19 @@ object fmImageSVGListEditor: TfmImageSVGListEditor
         Constraints.MaxHeight = 2
         Shape = bsTopLine
       end
+      object cbBlend: TComboBox
+        Left = 0
+        Height = 28
+        Top = 406
+        Width = 162
+        ItemHeight = 20
+        ReadOnly = True
+        TabOrder = 10
+      end
       object Panel3: TPanel
         Left = 0
         Height = 62
-        Top = 406
+        Top = 440
         Width = 162
         AutoSize = True
         BevelOuter = bvNone

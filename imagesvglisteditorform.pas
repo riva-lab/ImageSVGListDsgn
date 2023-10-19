@@ -38,7 +38,7 @@ interface
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Grids,
   ButtonPanel, ComCtrls, ExtCtrls, ActnList, Spin, LCLType, IDEWindowIntf,
-  Math, BGRABitmap, SVGList, ImageSVGListStrConsts;
+  TypInfo, Math, BGRABitmap, SVGList, ImageSVGListStrConsts;
 
 const
   constPkgURL  = 'https://gitlab.com/riva-lab/ImageSVGListDsgn';
@@ -96,6 +96,7 @@ type
     trBack:           TTrackBar;
     tmrAccessibility: TTimer;
     lbItem:           TLabel;
+    cbBlend:          TComboBox;
 
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -137,9 +138,16 @@ implementation
 { TfmImageSVGListEditor }
 
 procedure TfmImageSVGListEditor.FormCreate(Sender: TObject);
+  var
+    item: TDisabledBlend;
   begin
     FSVGList        := TSVGList.Create(imSvgA, imSvgD);
     dgList.RowCount := dgList.FixedRows;
+
+    cbBlend.Clear;
+    for item in TDisabledBlend do
+      cbBlend.Items.Add(GetEnumName(TypeInfo(TDisabledBlend), Ord(item)));
+
     Localize;
   end;
 
@@ -155,6 +163,8 @@ procedure TfmImageSVGListEditor.FormShow(Sender: TObject);
     FDefRowHeight       := Canvas.GetTextHeight('0') + 8;
     DrawGridSetup;
 
+    cbBlend.ItemIndex   := Ord(FSVGList.DisabledBlend);
+    cbBlend.OnChange    := @seDisLevelChange;
     seDisLevel.MaxValue := FSVGList.DisabledLevel.MaxValue;
     seDisLevel.MinValue := FSVGList.DisabledLevel.MinValue;
     seDisLevel.Value    := FSVGList.DisabledLevel;
@@ -437,6 +447,7 @@ procedure TfmImageSVGListEditor.seRenSizeChange(Sender: TObject);
 procedure TfmImageSVGListEditor.seDisLevelChange(Sender: TObject);
   begin
     FSVGList.DisabledLevel := seDisLevel.Value;
+    FSVGList.DisabledBlend := TDisabledBlend(cbBlend.ItemIndex);
     dgList.Invalidate;
     pbSvgA.Invalidate;
     pbSvgD.Invalidate;
